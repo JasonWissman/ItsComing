@@ -29,6 +29,9 @@ const AUDIO = (() => {
       bus.ambient = ac.createGain(); bus.ambient.gain.value = hushed ? 0.0001 : volume.ambient; bus.ambient.connect(master);
       bus.cal = ac.createGain(); bus.cal.gain.value = volume.effects; bus.cal.connect(master);
       bus.calAmb = ac.createGain(); bus.calAmb.gain.value = volume.ambient; bus.calAmb.connect(master);
+      // a silent source into every bus, so each is rendered (and its gain follows what it was told: levels reads it)
+      // even while nothing is playing through it; a bus with no live input may be left out of the rendering
+      if (ac.createConstantSource) { const k = ac.createConstantSource(); k.offset.value = 0; for (const b of Object.values(bus)) k.connect(b); k.start(); }
       const len = ac.sampleRate * 2;
       noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
       const d = noiseBuf.getChannelData(0);
