@@ -176,11 +176,13 @@ const lifted = (tau, calm) => '(() => { const s = G.L.s, was = s.thunderT, rf = 
   ' x.fillStyle = "#000"; x.fillRect(0, 0, 8, 8); s.thunderT = G.t - ' + tau + '; SAVE.data.settings.reducedFlash = ' + calm + '; G.L.overlay(x, 8, 8); s.thunderT = was; SAVE.data.settings.reducedFlash = rf;' +
   ' return x.getImageData(4, 4, 1, 1).data[2] / 255; })()';
 const curve = calm => 'Array.from({ length: 130 }, (_, i) => G.L.thunderLift(i / 50, ' + calm + '))';
+// (the lift is 0 in the very frame the thunder begins and rises from there: looked at in that same frame, it is asked
+// for a fiftieth of a second on)
 const thunder = [
   ['eval', '(c => { window.__held7 = c.hold; if (c.hold === null) c.hold = c.dist; })(G.L.creature)'],
   ['eval', 'window.__thunder = []; if (!window.__sfx7) { window.__sfx7 = AUDIO.sfx; AUDIO.sfx = (n, ...r) => { if (n === "thunder") window.__thunder.push(G.t); return window.__sfx7(n, ...r); }; } WEATHER.strike();'],
   ['waitUntil', 'window.__thunder.length > 0', 7000],
-  ['expect', 'G.L.s.thunderT === window.__thunder[0] && G.L.thunderLift(G.t - G.L.s.thunderT, SAVE.data.settings.reducedFlash) > 0', 'the thunder sounds, and the view is lifted with it'],
+  ['expect', 'G.L.s.thunderT === window.__thunder[0] && G.L.thunderLift(Math.max(0.02, G.t - G.L.s.thunderT), SAVE.data.settings.reducedFlash) > 0', 'the thunder sounds, and the view is lifted with it'],
   ['expect', '(k => k.slice(1, 4).some(v => v > 0.15) && Math.max(...k) > 0.3 && Math.max(...k) <= 0.36 && k.indexOf(Math.max(...k)) >= 12 && k.indexOf(Math.max(...k)) <= 18 && k[7] < k[2] * 0.5 && k[22] < k[14] * 0.4 && k[25] > k[14] * 0.6 && k[60] > 0.02 && k[125] < 0.001)(' + curve(false) + ')',
     'the lift flickers in at once with the rumble, dips, comes again strongest with the crack (0.24-0.36 s, over 0.3 and never past 0.36), dips, comes a third time and hangs, and is gone by 2.4 s'],
   ['expect', lifted(0.3, false) + ' > 0.22 && ' + lifted(0.3, false) + ' <= 0.36 && ' + lifted(2.5, false) + ' === 0', 'laid over the view it lifts black plainly toward blue-white, and then not at all'],
