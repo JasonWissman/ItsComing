@@ -103,8 +103,8 @@ const MENU = (() => {
         // the credit's dialog: the developer's note (its words the author's own, as written: NOTE), scrolling inside the
         // panel when it is taller than it, and under it, always in view, the two links out and Back
         const out = (href, label) => '<a class="mbtn mlink" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>';
-        return '<div class="notebody" tabindex="0" role="region" aria-labelledby="noteH"><h1 id="noteH">Note from Jason:</h1>' + NOTE.map(p => '<p>' + p + '</p>').join('') + '</div>' +
-          '<div class="mrow notefoot"><div class="notelinks">' + out(KOFI, 'Support me with a coffee') + out(SITE, 'See my other projects') + '</div>' + btn('back', 'Back', 'title') + '</div>';
+        return '<div class="notebody" tabindex="0" role="region" aria-labelledby="noteH"><h1 id="noteH">Note from Jason</h1>' + NOTE.map(p => '<p>' + p + '</p>').join('') + '</div>' +
+          '<div class="mrow notefoot"><div class="notelinks">' + out(KOFI, 'Send a coffee') + out(SITE, 'See other projects') + '</div>' + btn('back', 'Back', 'title') + '</div>';
       }
       case 'howto': {
         // the controls as four cards, each the keys you press drawn large over what they do: a keycap for each key, the
@@ -639,7 +639,7 @@ const MENU = (() => {
       case 'erase': SAVE.reset(); G.run = null; setMuted(false); applyAll(); showTitle(); break;
       case 'back': {
         const from = arg || 'title', was = current && current.kind;
-        if (from === 'title' && G.state === 'title' && was === 'note') show('title', { focus: 'note' });   // (the note is not the game's: the title as it was, the focus back on the credit)
+        if (from === 'title' && G.state === 'title' && was === 'note') { show('title', { focus: 'note' }); TITLE.advance(); }   // (the note: the focus back on the credit; it came on while it was open, as under the others)
         else if (from === 'title' && G.state === 'title') { show('title'); TITLE.advance(); }   // closing a dialog over the title: it came on while it was open
         else if (from === 'title') showTitle();
         else if (from === 'pause') show('pause', { focus: was === 'howto' ? 'controls' : was === 'nights' ? 'nights' : 'settings' });   // focus back on what opened it

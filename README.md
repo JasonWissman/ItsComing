@@ -1071,9 +1071,9 @@ underlined control (a button, in the round the arrows, Tab and a pad's d-pad go,
 click or A opens it): it opens the developer's note, a dialog like the others (`MENU` kind `'note'`), the author's note
 in his own words, scrolling inside the panel when it is taller than it (the arrows, Page Up and Page Down, or a pad's
 up and down scroll it while there is more that way; left and right go round its links), with two links out under it,
-See my other projects (jasonwissman.com) and Support me with a coffee (ko-fi.com/jasonwissman), and Back. Every link in
-it opens in a new tab. Esc, B or Back closes it, the focus back on the credit; the note is not the game's, so closing it
-does not bring the thing a step nearer, and the drone goes on as it was. A faint light straight behind it, one soft round of cold light a little wider
+See other projects (jasonwissman.com) and Send a coffee (ko-fi.com/jasonwissman), and Back. Every link in
+it opens in a new tab. Esc, B or Back closes it, the focus back on the credit; closing it brings the thing a step
+nearer, as closing any dialog over the title does, and the drone goes on as it was. A faint light straight behind it, one soft round of cold light a little wider
 than it is at every step, keeps its edges dark against light, so its outline holds even on a screen whose blacks
 swallow a dark figure. A click on
 the dark of the title does not begin the night: it scuttles at you to where its next step would put it, in plain sight,

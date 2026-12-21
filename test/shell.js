@@ -362,7 +362,7 @@ async function run(browser, check) {
   // thing a step nearer. By the keys (Enter, Space, the arrows to scroll it) and by a pad (A opens, up and down scroll,
   // left and right go round, B closes) the same
   console.log('== the credit: the developer\'s note ==');
-  const NOTE_WANT = "Note from Jason: This game is inspired by a real experience I had, where I was pursued by mysterious creatures in my dreams multiple nights in a row. One night, I gained enough lucidity to turn and face the creatures in the dream, and when I did they transformed into representations of things I'd been avoiding in my real, waking life: a friend I hadn't texted back, a responsibility I was avoiding, a commitment I'd neglected. Those dreams woke me up (literally) to the need to face things head-on, and left me fascinated with the way our subconscious communicates with us through dreams. If you'd like to support this project and other free games and apps I'm working on, you can support me with a coffee, or see what else I'm making at jasonwissman.com. Hope you enjoy!";
+  const NOTE_WANT = "Note from Jason This game is inspired by a real experience I had, where I was pursued by mysterious creatures in my dreams multiple nights in a row. One night, I gained enough lucidity to turn and face the creatures in the dream, and when I did they transformed into representations of things I'd been avoiding in my real, waking life: a friend I hadn't texted back, a responsibility I was avoiding, a commitment I'd neglected. Those dreams woke me up (literally) to the need to face things head-on, and left me fascinated with the way our subconscious communicates with us through dreams. If you'd like to support this project and other free games and apps I'm working on, you can support me with a coffee, or see what else I'm making at jasonwissman.com. Hope you enjoy!";
   const NOTE_VIEWS = { 'narrow window': { viewport: { width: 390, height: 844 } }, phone: VIEWS.phone, desktop: { viewport: { width: 1280, height: 800 } } };
   for (const view of Object.keys(NOTE_VIEWS)) {
     const rows = [];
@@ -378,7 +378,7 @@ async function run(browser, check) {
       const r = await page.evaluate(() => {
         const p = document.querySelector('#overlay > .panel.notep'), b = p && p.querySelector('.notebody'), pr = p.getBoundingClientRect(), h = document.getElementById(p.getAttribute('aria-labelledby'));
         const foot = [...p.querySelectorAll('.notefoot .mbtn')], inP = e => { const x = e.getBoundingClientRect(); return x.top >= pr.top - 0.5 && x.bottom <= pr.bottom + 0.5 && x.left >= pr.left - 0.5 && x.right <= pr.right + 0.5; };
-        return { kind: MENU.kind, step: TITLE.step, dialog: p.getAttribute('role') === 'dialog' && p.getAttribute('aria-modal') === 'true' && !!h && h.textContent === "Note from Jason:" && b.contains(h),
+        return { kind: MENU.kind, step: TITLE.step, dialog: p.getAttribute('role') === 'dialog' && p.getAttribute('aria-modal') === 'true' && !!h && h.textContent === "Note from Jason" && b.contains(h),
           text: [...b.children].map(e => e.textContent).join(' ').replace(/\s+/g, ' ').trim(), kids: [...b.children].map(e => e.tagName).join(), pfs: parseFloat(getComputedStyle(b.querySelector('p')).fontSize),
           links: [...p.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href'), a.target, a.rel].join(' ')), foot: foot.map(e => e.textContent).join('|'),
           sideways: document.documentElement.scrollWidth - innerWidth, bodyX: b.scrollWidth - b.clientWidth, inView: pr.top >= 0 && pr.bottom <= innerHeight + 0.5 && pr.left >= 0 && pr.right <= innerWidth + 0.5, footIn: foot.every(inP), more: b.scrollHeight - b.clientHeight, focus: document.activeElement.textContent };
@@ -391,13 +391,13 @@ async function run(browser, check) {
       rows.push(Object.assign({ name, credit, step0 }, r));
       await ctx.close();
     }
-    const want = ["support me with a coffee https://ko-fi.com/jasonwissman _blank noopener", "jasonwissman.com https://jasonwissman.com _blank noopener", "Support me with a coffee https://ko-fi.com/jasonwissman _blank noopener", "See my other projects https://jasonwissman.com _blank noopener"].join('|');
-    check(rows.every(r => r.credit.tag === 'BUTTON' && r.credit.text === 'created by jason wissman' && r.credit.under && !r.credit.link && r.kind === 'note' && r.dialog && r.text === NOTE_WANT && r.links.join('|') === want && r.foot === 'Support me with a coffee|See my other projects|Back' && r.focus === 'Back'),
+    const want = ["support me with a coffee https://ko-fi.com/jasonwissman _blank noopener", "jasonwissman.com https://jasonwissman.com _blank noopener", "Send a coffee https://ko-fi.com/jasonwissman _blank noopener", "See other projects https://jasonwissman.com _blank noopener"].join('|');
+    check(rows.every(r => r.credit.tag === 'BUTTON' && r.credit.text === 'created by jason wissman' && r.credit.under && !r.credit.link && r.kind === 'note' && r.dialog && r.text === NOTE_WANT && r.links.join('|') === want && r.foot === 'Send a coffee|See other projects|Back' && r.focus === 'Back'),
       view + ': the whole credit is one underlined button; it opens the developer\'s note, a dialog named by its heading, the author\'s words exactly, its links and the two buttons to a new tab, Back focused (' + JSON.stringify(rows.map(r => ({ name: r.name, credit: r.credit, kind: r.kind, dialog: r.dialog, textOK: r.text === NOTE_WANT, links: r.links, foot: r.foot, focus: r.focus }))) + ')');
     check(rows.every(r => r.sideways <= 0 && r.bodyX <= 0 && r.inView && r.footIn && r.down) && rows[0].pfs < rows[1].pfs && rows[0].credit.fs < rows[1].credit.fs,
       view + ': the note scrolls inside its panel (the arrows scroll it), the panel in the page and nothing sideways, its links and Back in view, its words and the credit bigger with the text size (' + JSON.stringify(rows.map(r => ({ name: r.name, sideways: r.sideways, bodyX: r.bodyX, inView: r.inView, footIn: r.footIn, more: r.more, down: r.down, pfs: r.pfs, cfs: r.credit.fs }))) + ')');
-    check(rows.every(r => r.back && r.step === r.step0 && r.step1 === r.step0),
-      view + ': Esc closes it, the focus back on the credit, and the thing out there no nearer for it (' + JSON.stringify(rows.map(r => ({ back: r.back, steps: [r.step0, r.step, r.step1] }))) + ')');
+    check(rows.every(r => r.back && r.step === r.step0 && r.step1 === r.step0 + 1),
+      view + ': Esc closes it, the focus back on the credit, and the thing out there one step nearer for it, as closing any dialog over the title (not while it is open) (' + JSON.stringify(rows.map(r => ({ back: r.back, steps: [r.step0, r.step, r.step1] }))) + ')');
   }
   {
     const { ctx, page } = await open('desktop', '', saved({}, 1.4));
@@ -422,23 +422,23 @@ async function run(browser, check) {
     await press(13, 450);
     k.padDown = await page.evaluate(() => document.querySelector('.notebody').scrollTop > 0);
     await press(14);
-    k.padLeft = await page.evaluate(() => document.activeElement.textContent === 'See my other projects');
+    k.padLeft = await page.evaluate(() => document.activeElement.textContent === 'See other projects');
     await press(15);
     k.padRight = await page.evaluate(() => document.activeElement.textContent === 'Back');
     await press(1, 250);
-    k.padB = await page.evaluate(() => MENU.kind === 'title' && document.activeElement.classList.contains('creditbtn') && TITLE.step === window._noteStep);
+    k.padB = await page.evaluate(() => MENU.kind === 'title' && document.activeElement.classList.contains('creditbtn') && TITLE.step === window._noteStep + 3);
     // a click on the credit, or on anything in the note, is not a click on the dark of the title (which brings it nearer)
     await page.evaluate(() => { navigator.getGamepads = () => []; });
     await page.click('#overlay .creditbtn'); await page.waitForTimeout(200);
     await page.click('#overlay .notebody p'); await page.waitForTimeout(150);
     await page.click('#overlay .notebody h1'); await page.waitForTimeout(150);
-    k.clicks = await page.evaluate(() => MENU.kind === 'note' && TITLE.step === window._noteStep);
+    k.clicks = await page.evaluate(() => MENU.kind === 'note' && TITLE.step === window._noteStep + 3);
     await page.click('#overlay button[data-act="back"]'); await page.waitForTimeout(200);
-    k.backBtn = await page.evaluate(() => MENU.kind === 'title' && document.activeElement.classList.contains('creditbtn') && TITLE.step === window._noteStep);
+    k.backBtn = await page.evaluate(() => MENU.kind === 'title' && document.activeElement.classList.contains('creditbtn') && TITLE.step === window._noteStep + 4);
     await page.mouse.click(640, 120); await page.waitForTimeout(200);
-    k.darkStill = await page.evaluate(() => TITLE.step === window._noteStep + 1);
+    k.darkStill = await page.evaluate(() => TITLE.step === window._noteStep + 5);
     await shot(page, 'note-credit-focused');
-    check(Object.values(k).every(Boolean), 'the credit by the keys (Tab to it, Enter or Space opens the note, Esc closes it) and by a pad (A opens, down scrolls, left and right go round, B closes, the focus back on the credit); clicks on the credit and in the note do not bring the thing nearer, Back neither, a click on the dark still does (' + JSON.stringify(k) + ')');
+    check(Object.values(k).every(Boolean), 'the credit by the keys (Tab to it, Enter or Space opens the note, Esc closes it) and by a pad (A opens, down scrolls, left and right go round, B closes, the focus back on the credit); clicks on the credit and in the note do not bring the thing nearer; each closing of the note does, by one step, and a click on the dark still does (' + JSON.stringify(k) + ')');
     await ctx.close();
   }
 
