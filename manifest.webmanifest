@@ -1,6 +1,6 @@
 {
-  "name": "It's Coming",
-  "short_name": "It's Coming",
+  "name": "Impending",
+  "short_name": "Impending",
   "description": "A first-person browser horror game. Something is coming straight at you. Look away to survive; look back and it is closer.",
   "start_url": "./",
   "scope": "./",
