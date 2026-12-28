@@ -1,4 +1,4 @@
-# It's Coming
+# Impending
 
 A short first-person horror game that runs in a browser tab. No build step, no
 dependencies, and no assets beyond a font and the app icons: the world, the creatures and every sound are

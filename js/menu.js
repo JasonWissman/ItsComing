@@ -95,7 +95,7 @@ const MENU = (() => {
         // the title itself: the name and the way in, and nothing else over what is out there (how to play is a dialog).
         // There is one way in, Begin: every game is all the nights in a row from the first. Scores (the best run and the
         // easter eggs found, to look at, not to pick from) only once a whole run has been finished (scoresOpen)
-        return '<div class="kicker">A short horror game</div><h1 class="big">IT\'S COMING</h1>' +
+        return '<div class="kicker">A short horror game</div><h1 class="big">IMPENDING</h1>' +
           '<div class="mrow">' + btn('begin', 'Begin', undefined, 'primary') + (scoresOpen() ? btn('nights', 'Scores') : '') + btn('howto', 'How to play') + btn('settings', 'Settings', 'title') + '</div>' +
           '<p class="fine credit"><button type="button" class="creditbtn" data-act="note" aria-haspopup="dialog">created by jason wissman</button></p>';
       }
